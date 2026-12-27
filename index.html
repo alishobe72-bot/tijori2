@@ -6,6 +6,294 @@
 <meta name="theme-color" content="#0A6B73">
 <title>मेरी तिजोरी</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+<style>
+:root{
+  --bg:#EEF3F6; --card:#FFFFFF; --fg:#13222D; --mute:#5B6E7B; --line:#D3DEE5;
+  --accent:#0A6B73; --on-accent:#FFFFFF; --danger:#B3261E; --ok:#1E7A46; --warn:#FFF3D6; --warn-fg:#5B4300;
+  --font:'Noto Sans Devanagari','Noto Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1B23; --card:#16262F; --fg:#E4EDF2; --mute:#93A8B5; --line:#26404E;
+  --accent:#4FC4BF; --on-accent:#08242A; --danger:#FF8A80; --ok:#6FD39A; --warn:#3A2E0A; --warn-fg:#FFE49A; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.5;
+  padding-block:16px 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(16px + env(safe-area-inset-top,0px))}
+[hidden]{display:none!important}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:28px;line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0;font-weight:800}
+p{margin:0}
+.mute{color:var(--mute);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.logo{width:72px;height:72px;border-radius:20px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.logo svg{width:40px;height:40px}
+label{font-weight:600;font-size:16px;display:block;margin-bottom:6px}
+input[type=password],input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:20px;padding:14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,a.btn{font:inherit;font-weight:600;font-size:19px;border:0;border-radius:12px;padding:16px;min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--on-accent);text-decoration:none;text-align:center}
+button svg{width:26px;height:26px;flex:none}
+button.sec,a.btn.sec{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+button.link{background:none;color:var(--accent);min-height:44px;font-size:17px;text-decoration:underline}
+button.bad{background:var(--danger);color:#fff}
+button:disabled{opacity:.5}
+.err{color:var(--danger);font-weight:600;min-height:1.4em}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.chk input{width:28px;height:28px;flex:none;margin:2px 0 0}
+.num{font-family:ui-monospace,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:.04em;text-align:center;background:var(--bg);border:2px dashed var(--accent);border-radius:12px;padding:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{background:var(--warn);color:var(--warn-fg);border-radius:12px;padding:12px 14px;font-weight:600}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top button{min-height:48px;padding:10px 14px;font-size:16px;flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));gap:6px;z-index:5}
+.tabs button{flex:1;flex-direction:column;gap:2px;font-size:15px;min-height:60px;padding:8px;background:transparent;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--accent);background:var(--bg)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:64px;color:var(--fg);font-weight:400;width:100%;justify-content:flex-start;text-align:left}
+.item .ic{width:44px;height:44px;border-radius:10px;background:var(--bg);color:var(--accent);display:grid;place-items:center;flex:none}
+.item .nm{min-width:0;flex:1}
+.item b{display:block;overflow-wrap:anywhere;font-weight:600}
+.item small{color:var(--mute);font-size:14px}
+.empty{text-align:center;color:var(--mute);padding:36px 12px;border:2px dashed var(--line);border-radius:14px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));border-radius:32px;padding:16px 22px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.sheet img,.sheet video{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#000}
+.sheet audio{width:100%}
+.notetext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .08s}button:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a8 8 0 0 0-8 8v1M12 7a4 4 0 0 0-4 4v2.5c0 2-.5 3.5-1.5 5M12 7a4 4 0 0 1 4 4v1.5c0 3 .5 5 1.5 7M12 11v3c0 3-1 5-2 7M20 12v-1a8 8 0 0 0-3.5-6.6M16 16.5c.3 1.5.8 2.8 1.5 4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM5 19h14v-3.5l-4-4-4 4-2-2L5 17v2Z"/></symbol>
+  <symbol id="i-vid" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h11a2 2 0 0 1 2 2v2.5l4-2.5v10l-4-2.5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.5 2h3l.5 2.6 1.9.8 2.2-1.5 2.1 2.1-1.5 2.2.8 1.9 2.6.5v3l-2.6.5-.8 1.9 1.5 2.2-2.1 2.1-2.2-1.5-1.9.8-.5 2.6h-3l-.5-2.6-1.9-.8-2.2 1.5-2.1-2.1 1.5-2.2-.8-1.9L2 13.5v-3l2.6-.5.8-1.9-1.5-2.2 2.1-2.1 2.2 1.5 1.9-.8L10.5 2ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="currentColor" d="m14 5-7 7 7 7 1.4-1.4L9.8 12l5.6-5.6L14 5Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2ZM6 9h12l-1 12H7L6 9Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h11a1 1 0 0 1 1 1v12h-2V5H8V3ZM5 7h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2V3ZM5 18h14v3H5v-3Z"/></symbol>
+</svg>
+
+<main id="app">
+
+  <section id="s-start" hidden class="card">
+    <div class="logo"><svg><use href="#i-lock"/></svg></div>
+    <h1>मेरी तिजोरी</h1>
+    <p class="mute">फ़ोटो, वीडियो, फ़ाइलें और कॉन्टैक्ट, सब ताले में बंद।</p>
+    <button id="fpgo" hidden><svg><use href="#i-finger"/></svg>फिंगर लगाओ</button>
+    <button id="to-login"><svg><use href="#i-lock"/></svg>तिजोरी खोलो</button>
+    <button id="to-create" class="sec"><svg><use href="#i-plus"/></svg>नई तिजोरी बनाओ</button>
+    <p class="err" id="e-start" role="alert"></p>
+  </section>
+
+  <section id="s-create" hidden class="card">
+    <h1>नई तिजोरी</h1>
+    <p class="mute">एक पिन चुनिए। पिन ऐसा रखिए जो कोई बूझ न सके।</p>
+    <div><label for="c-pin">पिन (कम से कम 8 अंक या अक्षर)</label><input id="c-pin" type="password" autocomplete="new-password"></div>
+    <div><label for="c-pin2">पिन दोबारा</label><input id="c-pin2" type="password" autocomplete="new-password"></div>
+    <label class="chk"><input type="checkbox" id="c-mine" checked><span>यह मेरा अपना फ़ोन है। फिंगर से खोलने के लिए याद रखो।</span></label>
+    <p class="err" id="e-create" role="alert"></p>
+    <button id="c-go"><svg><use href="#i-lock"/></svg>तिजोरी बनाओ</button>
+    <button class="link" data-back>पीछे जाओ</button>
+  </section>
+
+  <section id="s-number" hidden class="card">
+    <h1>आपकी तिजोरी का नंबर</h1>
+    <div class="num" id="n-show"></div>
+    <p>यह नंबर और आपका पिन, दोनों से ही तिजोरी खुलेगी। नंबर को <b>कहीं लिख लीजिए</b>।</p>
+    <div class="row">
+      <button class="sec" id="n-copy"><svg><use href="#i-copy"/></svg>कॉपी करो</button>
+      <a class="btn sec" id="n-wa" target="_blank" rel="noopener">व्हाट्सऐप पर भेजो</a>
+    </div>
+    <p class="warn">पिन किसी को मत बताइए, और नंबर के साथ पिन मत भेजिए।</p>
+    <button id="n-done">मैंने लिख लिया</button>
+  </section>
+
+  <section id="s-login" hidden class="card">
+    <h1>तिजोरी खोलो</h1>
+    <div><label for="l-num">तिजोरी का नंबर (10 अंक)</label><input id="l-num" type="tel" inputmode="numeric" autocomplete="off" placeholder="0000 0000 00"></div>
+    <div><label for="l-pin">पिन</label><input id="l-pin" type="password" autocomplete="current-password"></div>
+    <label class="chk"><input type="checkbox" id="l-mine"><span>यह मेरा अपना फ़ोन है। अगली बार फिंगर से खोलो।</span></label>
+    <p class="mute">किसी और का फ़ोन हो तो इसे <b>खाली छोड़िए</b>। तब इस फ़ोन में कुछ भी नहीं रुकेगा।</p>
+    <p class="err" id="e-login" role="alert"></p>
+    <button id="l-go"><svg><use href="#i-lock"/></svg>खोलो</button>
+    <button class="link" data-back>पीछे जाओ</button>
+  </section>
+
+  <section id="s-vault" hidden>
+    <div class="top">
+      <h1 id="v-title">फ़ाइलें</h1>
+      <button class="sec" id="v-lock"><svg><use href="#i-lock"/></svg><span id="v-locktxt">बंद करो</span></button>
+    </div>
+    <p class="warn" id="v-guest" style="margin-top:12px" hidden>यह दूसरे का फ़ोन है। काम होने पर <b>"इस फ़ोन से हटाओ"</b> दबाइए।</p>
+    <div id="prog" hidden class="card" style="margin-top:12px"><p id="prog-t" class="mute"></p><div class="bar"><i id="prog-b"></i></div></div>
+    <div id="pane-file" class="list" style="margin-top:16px"></div>
+    <div id="pane-note" class="list" style="margin-top:16px" hidden></div>
+    <div id="pane-set" style="margin-top:16px;display:flex;flex-direction:column;gap:14px" hidden>
+      <div class="card">
+        <h2>तिजोरी का नंबर</h2>
+        <div class="num" id="set-num" hidden></div>
+        <button class="sec" id="set-numbtn">नंबर दिखाओ</button>
+      </div>
+      <div class="card" id="set-fp">
+        <h2>फिंगर लॉक</h2>
+        <p class="mute" id="fp-state"></p>
+        <button id="fp-on"><svg><use href="#i-finger"/></svg>इस फ़ोन पर फिंगर चालू करो</button>
+        <button class="bad" id="fp-off" hidden>इस फ़ोन से फिंगर हटाओ</button>
+        <p class="err" id="e-fp" role="alert"></p>
+      </div>
+      <div class="card">
+        <h2>पिन बदलो</h2>
+        <div><label for="p-old">पुराना पिन</label><input id="p-old" type="password" autocomplete="current-password"></div>
+        <div><label for="p-new">नया पिन (कम से कम 8)</label><input id="p-new" type="password" autocomplete="new-password"></div>
+        <p class="err" id="e-pin" role="alert"></p>
+        <button id="p-go">पिन बदलो</button>
+      </div>
+      <div class="card">
+        <h2>इस फ़ोन से हटाओ</h2>
+        <p class="mute">इस फ़ोन से तिजोरी की सारी याद मिट जाएगी। तिजोरी इंटरनेट पर सुरक्षित रहेगी।</p>
+        <button class="sec" id="wipe-btn">इस फ़ोन से हटाओ</button>
+      </div>
+      <div class="card">
+        <h2>तिजोरी हमेशा के लिए मिटाओ</h2>
+        <p class="mute">इंटरनेट से सारा सामान मिट जाएगा। वापस नहीं आएगा।</p>
+        <button class="bad" id="kill-btn">तिजोरी मिटाओ</button>
+        <p class="err" id="e-kill" role="alert"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="picker" multiple hidden>
+<button class="fab" id="fab" hidden><svg><use href="#i-plus"/></svg><span id="fabt">जोड़ो</span></button>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-t="file" aria-selected="true"><svg><use href="#i-file"/></svg>फ़ाइलें</button>
+  <button data-t="note" aria-selected="false"><svg><use href="#i-note"/></svg>कॉन्टैक्ट/नोट</button>
+  <button data-t="set" aria-selected="false"><svg><use href="#i-gear"/></svg>सेटिंग</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden><main id="sheetbody"></main></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyCoQRMIiADJ3HgDsj1jBw7xx1IIr4VZlOU",
+  authDomain:"tijori-2e4e3.firebaseapp.com",
+  projectId:"tijori-2e4e3",
+  storageBucket:"tijori-2e4e3.firebasestorage.app",
+  messagingSenderId:"810871181555",
+  appId:"1:810871181555:web:dd53bc915724cbb8de6786"
+};
+const fs=getFirestore(initializeApp(firebaseConfig));
+
+const $=q=>document.querySelector(q);
+const E=new TextEncoder(),D=new TextDecoder();
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const MAXFILE=25*1048576, CH=512*1024, ITER=300000;
+
+/* ---------- ताला (AES-256-GCM) ---------- */
+function b64e(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function b64d(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function seal(k,u8){const iv=rnd(12);const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,u8));const o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
+async function unseal(k,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.slice(0,12)},k,o.slice(12)))}
+const importMk=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function derive(num,pin,salt){
+  const b=await crypto.subtle.importKey('raw',E.encode(num+':'+pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function vidOf(num){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('tijori-v1:'+num)));return Array.from(h,x=>x.toString(16).padStart(2,'0')).join('')}
+function genNumber(){let s='';while(s.length<10){const b=rnd(1)[0];if(b<250)s+=String(b%10)}return s}
+const fmt=n=>n.replace(/(\d{4})(?=\d)/g,'$1 ');
+
+/* ---------- इस फ़ोन की याददाश्त (सिर्फ़ "मेरा फ़ोन" में) ---------- */
+let idbc=null;
+function idb(){return idbc?Promise.resolve(idbc):new Promise((ok,no)=>{const r=indexedDB.open('tj',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{idbc=r.result;ok(idbc)};r.onerror=()=>no(r.error)})}
+async function idbGet(k){const d=await idb();return new Promise((ok,no)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbSet(k,v){const d=await idb();return new Promise((ok,no)=>{const r=d.transaction('kv','readwrite').objectStore('kv').put(v,k);r.onsuccess=()=>ok();r.onerror=()=>no(r.error)})}
+async function idbDel(k){const d=await idb();return new Promise((ok,no)=>{const r=d.transaction('kv','readwrite').objectStore('kv').delete(k);r.onsuccess=()=>ok();r.onerror=()=>no(r.error)})}
+
+/* ---------- हालत ---------- */
+let S=null;            // {vid,number,mk,mkRaw,mine}
+let items=[],tab='file',urls=[],idle=null,hiddenAt=0,busyUp=false;
+
+const SC=['start','create','number','login','vault'];
+function show(id){
+  SC.forEach(s=>$('#s-'+s).hidden=s!==id);
+  $('#tabs').hidden=id!=='vault';
+  if(id!=='vault')$('#fab').hidden=true;
+  closeSheet();scrollTo(0,0);
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3000)}
+function busy(btn,on,txt){if(on){btn.dataset.h=btn.innerHTML;btn.disabled=true;btn.textContent=txt||'रुकिए...'}else{btn.disabled=false;btn.innerHTML=btn.dataset.h||btn.innerHTML}}
+function errMsg(x){
+  const c=(x&&(x.code||x.message))||'';
+  if(String(c).includes('permission'))return 'सर्वर के नियम (Rules) Publish नहीं हुए। Firebase में जाकर Rules दोबारा Publish कीजिए।';
+  if(String(c).includes('unavailable')||String(c).includes('network')||String(c).includes('offline'))return 'इंटरनेट नहीं चल रहा। थोड़ी देर बाद कोशिश कीजिए।';
+  return 'कुछ गड़बड़ हुई। दोबारा कोशिश कीजिए।';
+}
+const vref=()=>doc(fs,'vaults',S.vid);
+const iref=id=>doc(fs,'vaults',S.vid,'items',id);
+
+/* ---------- शुरू ---------- */
+async function init(){
+  show('start');
+  try{const dv=await idbGet('dev');$('#fpgo').hidden=!(dv&&window.PublicKeyCredential)}catch{}
+}
+$('#to-login').onclick=()=>{$('#e-login').textContent='';show('login')};
+$('#to-create').onclick=()=>{$('#e-create').textContent='';show('create')};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('start'));
+$('#l-num').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=fmt(d)});
+
+/* ---------- नई तिजोरी ---------- */
+$('#c-go').onclick=async()=>{
+  const a=$('#c-pin').value,b=$('#c-pin2').value,e=$('#e-create');e.textContent='';
+  if(a.length<8){e.textContent='पिन कम से कम 8 अंक या अक्षर का रखिए।';return}
+  if(a!==b){e.textContent='दोनों पिन एक जैसे नहीं हैं।';return}
+  const btn=$('#c-go');busy(btn,true,'बन रही है...');
+  try{
+    const num=genNumber(),id=await vidOf(num),salt=rnd(16),mkRaw=rnd(32);
+    const wk=await seal(await derive(num,a,salt),mkRaw);
+    await setDoc(doc(fs,'vaults',id),{s:b64e(salt),wk:b64e(wk),at:Date.now()});
+    S={vid:id,number:num,mkRaw,mk:await importMk(mkRaw),mine:false};
+    if($('#c-mine').checked){
+      try{await registerDevice();S.mine=true}catch(x){toast('फिंगर चालू नहीं हो पाया, पासवर्ड से खुलेगा।')}
+    }
+    $('#c-pin').value=$('#c-pin2').value='';
+    $('#n-show').textContent=fmt(num);
+    $('#n-wa').href='https://wa.me/?text='+encodeURIComponent('मेरी तिजोरी का नंबर: '+fmt(num));
+    show('number');
+  }catch(x){e.textContent=errMsg(x)}
+  busy(btn,false);
+};
+$('#n-copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.number);toast('कॉपी हो गया')}catch{toast('कॉपी नहीं हुआ, नंबर काग़ज़ पर लिख लीजिए')}};
+$('#n-done').onclick=()=>enterVault();
+
+/* ---------- खोलना ---------- */
+$('#l-go').onclick=login;
+$ <!doctype html> 
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A6B73">
+<title>मेरी तिजोरी</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
